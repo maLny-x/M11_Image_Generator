@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Melny AI Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>M11: AI Image Generator</h1>
+        <input type="text" id="prompt" placeholder="Опишіть картинку..." style="width: 300px;">
+        <select id="model">
+            <option value="sd_v1.5">SD v1.5</option>
+            <option value="sdxl">SDXL (Вимагає VRAM)</option>
+        </select>
+        <button onclick="generate()">Запустити</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function generate() {
+            const prompt = document.getElementById('prompt').value;
+            const model = document.getElementById('model').value;
+            const resDiv = document.getElementById('result');
+            resDiv.innerHTML = "⏳ Нейромережа генерує... зачекайте...";
+
+            const response = await fetch('/generate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt, model})
+            });
+            const data = await response.json();
+            if(data.status === 'success') {
+                resDiv.innerHTML = `<img src="/outputs/${data.image}">`;
+            } else {
+                resDiv.innerHTML = "❌ Помилка: " + data.message;
+            }
+        }
+    </script>
+</body>
+</html>

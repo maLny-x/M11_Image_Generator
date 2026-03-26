@@ -1,0 +1,11 @@
+{
+    "default_steps": 25,
+    "default_guidance": 7.5,
+    "default_width": 512,
+    "default_height": 512,
+    "output_format": "png",
+    "favorite_models": [
+        "sd_v1.5",
+        "sdxl"
+    ]
+}

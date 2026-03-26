@@ -1,0 +1,6 @@
+{
+  "templates": {
+    "cyberpunk_portrait": "professional portrait of {subject}, cyberpunk style, neon lights, highly detailed, futuristic city background, 8k quality",
+    "anime_landscape": "beautiful {location} landscape, anime style, vibrant colors, Studio Ghibli inspired, high definition, detailed clouds"
+  }
+}

@@ -1,0 +1,18 @@
+# Віртуальне оточення (те, що важить сотні метрів)
+env/
+venv/
+ENV/
+
+
+__pycache__/
+*.pyc
+
+.cache/
+huggingface_cache/
+
+outputs/
+
+config.json
+input.png
+.vs/
+*.user
